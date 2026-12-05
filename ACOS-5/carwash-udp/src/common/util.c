@@ -117,7 +117,7 @@ int OutJournal(void) {
     return journal;
 }
 
-void OutEvent(int minute, const char *who, int pid, const char *col, const char *fmt, ...) {
+void OutEvent(int minute, const char *who, int pid, const char *color, const char *fmt, ...) {
     char clock[16], text[256], line[400];
     FormatClock(minute, clock, sizeof(clock));
     va_list ap;
@@ -134,7 +134,7 @@ void OutEvent(int minute, const char *who, int pid, const char *col, const char 
     }
     if (outHook) {
         line[n - 1] = '\0';
-        outHook(line, col);
+        outHook(line, color);
         line[n - 1] = '\n';
     }
     if (!quietScreen) {
