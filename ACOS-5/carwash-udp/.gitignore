@@ -1,0 +1,9 @@
+bin/
+bin-asan/
+bin-cov/
+build/
+build-asan/
+build-cov/
+logs/
+*.log
+.DS_Store
