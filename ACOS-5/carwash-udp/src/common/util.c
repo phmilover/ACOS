@@ -138,9 +138,9 @@ void OutEvent(int minute, const char *who, int pid, const char *color, const cha
         line[n - 1] = '\n';
     }
     if (!quietScreen) {
-        if (color && col[0]) {
+        if (color && color[0]) {
             char painted[420];
-            int m = snprintf(painted, sizeof(painted), "%s%.*s\033[0m\n", col, n - 1, line);
+            int m = snprintf(painted, sizeof(painted), "%s%.*s\033[0m\n", color, n - 1, line);
             WriteAll(1, painted, (size_t)(m < (int)sizeof(painted) ? m : n));
         } else {
             WriteAll(1, line, (size_t)n);
